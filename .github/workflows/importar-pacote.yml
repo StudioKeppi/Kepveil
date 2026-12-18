@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'KEPVEIL_GITHUB_UPLOAD_v6.6.0.zip'
+      - '.github/workflows/importar-pacote.yml'
   workflow_dispatch:
 
 permissions:
@@ -43,6 +44,10 @@ jobs:
                       raise SystemExit('Caminho não permitido no ZIP: '+ name)
               z.extractall('.')
           src.unlink()
+          # A conexão automatizada não possui permissão workflow.
+          # Mantemos somente o workflow de importação já autorizado.
+          Path('.github/workflows/publicar-release.yml').unlink(missing_ok=True)
+          Path('.github/workflows/test.yml').unlink(missing_ok=True)
           PY
 
       - name: Verificar manifesto e executar 46 testes
