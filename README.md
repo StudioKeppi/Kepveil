@@ -66,6 +66,8 @@ KEPVEIL v6.7.0 offers a **language selector in Extension options**. It initially
 | Русский | `ru` | 简体中文 | `zh-CN` |
 | 日本語 | `ja` | 한국어 | `ko` |
 
+Guides: [Português](./docs/GUIA_PT_BR.md) · [English](#download-and-installation) · [Español](./docs/INSTALL_ES.md) · [Français](./docs/INSTALL_FR.md) · [Deutsch](./docs/INSTALL_DE.md) · [Italiano](./docs/INSTALL_IT.md) · [Русский](./docs/INSTALL_RU.md) · [简体中文](./docs/INSTALL_ZH_CN.md) · [日本語](./docs/INSTALL_JA.md) · [한국어](./docs/INSTALL_KO.md).
+
 The main settings controls are translated. Some advanced explanations and Chrome error details may remain in Portuguese in this first multilingual release. Core privacy and cleanup behavior has not changed.
 
 ## Features
