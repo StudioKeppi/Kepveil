@@ -3,9 +3,6 @@ name: Importar código e publicar KEPVEIL v6.6.0
 on:
   push:
     branches: [main]
-    paths:
-      - 'KEPVEIL_GITHUB_UPLOAD_v6.6.0.zip'
-      - '.github/workflows/importar-pacote.yml'
   workflow_dispatch:
 
 permissions:
@@ -25,8 +22,12 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Importar pacote revisado
+      - name: Importar pacote revisado (somente no primeiro envio)
         run: |
+          if [ ! -f KEPVEIL_GITHUB_UPLOAD_v6.6.0.zip ]; then
+            echo 'Código já importado, seguindo para os testes.'
+            exit 0
+          fi
           python3 - <<'PY'
           from zipfile import ZipFile
           from pathlib import PurePosixPath
