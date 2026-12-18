@@ -1,0 +1,14 @@
+# Arquivos locais, pessoais ou de teste
+*.har
+*.log
+*.crx
+.DS_Store
+__pycache__/
+node_modules/
+*.zip
+*.pem
+*.key
+.env*
+# Capturas de navegação e dados do usuário
+OFF-*
+ON-*

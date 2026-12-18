@@ -1,25 +1,31 @@
-# KEPVEIL · Privacy policy
+# Política de privacidade | KEPVEIL
 
-**Publisher:** Studio Keppi  
-**Version:** 6.6.0  
-**Contact:** [Studio Keppi on GitHub](https://github.com/StudioKeppi)
+Última atualização: 17 de dezembro de 2026. Responsável: **Studio Keppi**.
 
-KEPVEIL operates inside the user's Chrome browser. It does not collect, transmit, sell or analyze browsing history on external servers.
+## Tratamento de dados
 
-### Data used locally
-- Chrome browsing history: removes recent visits while ON, restricted to the current local day.
-- Local preferences and session state: stores toggles, allowed domains and temporary pause times.
-- Browsing windows: optionally opens/closes a temporary incognito window.
-- Tracker filtering: uses packaged browser rules; no user browsing reports are uploaded.
+A extensão usa as APIs locais do Chrome para consultar e apagar registros de visitas do histórico durante o modo ON. A limpeza manual também pode apagar registros de downloads do período selecionado. Não remove os arquivos baixados.
 
-The extension does **not** intentionally delete cookies, saved logins, passwords, bookmarks or cached site data from the normal profile. It does not request, store or transmit authentication credentials.
+O software **não transmite histórico, URLs, contas, cookies ou dados dos sites para servidores**. Não contém coleta remota, anúncios, analytics ou telemetria. O link do GitHub só é aberto quando acionado pelo usuário.
 
-### Limits
-The Chrome browser, connected accounts, websites, network operators and device administrators may retain independent activity records. KEPVEIL does not promise anonymity or bypass corporate monitoring. Incognito session closure is not the same as remote account sign-out.
+## Informações guardadas no Chrome
 
-### Permissions
-The extension uses Chrome permissions for `history`, `storage`, `browsingData`, `alarms`, `windows` and `declarativeNetRequest` to implement the features described above. See the source and Chrome permission prompts for details.
+- `chrome.storage.session`: horário de ativação, IDs das janelas temporárias e pausas de exceção, necessárias às funções enquanto ativas.
+- `chrome.storage.local`: preferências de sessão temporária, bloqueio e domínios incluídos voluntariamente em exceções permanentes. Uma URL informada para exceção é reduzida ao hostname; o caminho e a consulta não são gravados.
+- Não é armazenado um histórico próprio de navegação.
 
-Users can disable or remove KEPVEIL in `chrome://extensions`. Removing the extension stops future actions; deleted history cannot be restored.
+## Cookies e sessões
 
-**This document describes the packaged extension, not all data handling by the Chrome browser or visited websites.**
+Não apagamos cookies, senhas, cache, localStorage, IndexedDB ou logins do perfil normal. A janela anônima opcional usa o isolamento oferecido pelo Chrome e só é iniciada após permissão. Para encerrar a sessão anônima local, todas as janelas anônimas precisam ser fechadas. Encerrar a sessão local não equivale necessariamente a revogar sessões remotas de um serviço, como WhatsApp Web.
+
+## Limitações e transparência
+
+O anti-rastreio é limitado a regras locais opcionais para solicitações de terceiros. Pode interferir em recursos de páginas. Não garante anonimato, não esconde o tráfego de administradores ou redes corporativas e não contorna controle de acesso. As APIs e o comportamento do Chrome podem variar por versão. Arquivos HAR exportados pelo usuário podem conter informações sensíveis: analise localmente e não publique.
+
+## Declaração de uso limitado
+
+O uso de informações obtidas por APIs do Google Chrome segue os requisitos aplicáveis da Chrome Web Store User Data Policy, incluindo as restrições de Limited Use. Informações acessadas permanecem no dispositivo e são usadas unicamente para fornecer os recursos solicitados pelo usuário.
+
+## Contato
+
+Projeto e informações institucionais: https://github.com/StudioKeppi

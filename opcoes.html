@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Preferências | KEPVEIL · Studio Keppi</title>
+  <link rel="stylesheet" href="opcoes.css">
+  <script defer src="opcoes.js"></script>
+</head>
+<body>
+  <div class="sheet">
+    <header class="header">
+      <a class="brand" href="https://github.com/StudioKeppi" target="_blank" rel="noopener noreferrer" aria-label="Studio Keppi no GitHub">STUDIO <span>KEPPI</span></a>
+      <span class="edition">FERRAMENTAS <i></i> V6.6.0</span>
+    </header>
+    <main>
+      <div class="intro">
+        <div class="overline">KEPVEIL / PREFERÊNCIAS</div>
+        <h1>KEPVEIL</h1>
+        <p>Preferências e diagnóstico. O controle principal continua no ícone do Chrome.</p>
+      </div>
+      <section class="section" aria-labelledby="status-title">
+        <div class="section-title"><span class="number">01</span><h2 id="status-title">Estado do histórico</h2></div>
+        <div class="status" aria-live="polite">
+          <div class="status-left"><span id="stateDot" class="state-dot" aria-hidden="true"></span><strong id="stateText">Verificando…</strong></div>
+          <span class="state-chip" id="badge">···</span>
+        </div>
+        <p class="hint">Para ligar ou desligar, clique no ícone da extensão na barra do Chrome.</p>
+      </section>
+      <section class="section" aria-labelledby="temporary-title">
+        <div class="section-title"><span class="number">02</span><h2 id="temporary-title">Sessão temporária</h2></div>
+        <label class="option-row" for="temporary">
+          <span class="option-copy"><strong>Abrir janela separada ao ligar</strong><small>Contas novas ficam isoladas das contas do Chrome normal.</small></span>
+          <input id="temporary" name="temporary" type="checkbox" aria-describedby="incognito-help">
+        </label>
+        <p class="hint" id="incognito-help">Antes, em <b>Saiba mais</b>, ative <b>Permitir no modo anônimo</b>. A janela temporária abre no ON e fecha no OFF. Para eliminar os dados locais dessa sessão, todas as janelas anônimas devem ser fechadas.</p>
+        <p class="hint">No WhatsApp, desvincular o dispositivo pode exigir sair em <b>Dispositivos conectados</b> pelo celular.</p>
+        <p id="temporaryMessage" class="feedback" role="status" aria-live="polite" hidden></p>
+      </section>
+      <section class="section" aria-labelledby="tracking-title">
+        <div class="section-title"><span class="number">03</span><h2 id="tracking-title">Proteção contra rastreadores</h2></div>
+        <label class="option-row" for="tracking">
+          <span class="option-copy"><strong>Bloquear rastreadores conhecidos</strong><small>Opcional. Atua somente enquanto o histórico estiver ON.</small></span>
+          <input id="tracking" name="tracking" type="checkbox" aria-describedby="tracking-help">
+        </label>
+        <p class="hint" id="tracking-help">Bloqueia uma seleção conservadora de domínios de rastreamento comercial de terceiros. Pode afetar recursos de alguns sites. Não oculta a navegação da rede da empresa, do administrador ou de programas instalados.</p>
+        <p id="trackingMessage" class="feedback" role="status" aria-live="polite" hidden></p>
+        <label class="option-row" for="expanded">
+          <span class="option-copy"><strong>Proteção ampliada</strong><small>Adiciona nove serviços de publicidade identificados na análise do g1. Opcional.</small></span>
+          <input id="expanded" name="expanded" type="checkbox">
+        </label>
+        <p id="expandedMessage" class="feedback" role="status" aria-live="polite" hidden></p>
+        <label class="option-row" for="experimental">
+          <span class="option-copy"><strong>Camada experimental</strong><small>Mais oito domínios comerciais de terceiros. Desligada por padrão; teste a compatibilidade.</small></span>
+          <input id="experimental" name="experimental" type="checkbox">
+        </label>
+        <p id="experimentalMessage" class="feedback" role="status" aria-live="polite" hidden></p>
+        <details class="disclosure" id="exceptions">
+          <summary>Sites permitidos</summary>
+          <div class="disclosure-content">
+            <p>Se uma página falhar, cole seu endereço ou domínio. A exceção só afeta esta extensão e não muda regras da rede.</p>
+            <div class="site-entry"><input id="siteDomain" type="text" maxlength="2048" placeholder="g1.globo.com ou https://g1.globo.com" spellcheck="false" autocomplete="off" aria-label="Domínio ou endereço do site"></div>
+            <div class="site-actions"><button type="button" id="pauseSite" class="site-button">Pausar por 1 hora</button><button type="button" id="addSite" class="site-button">Permitir sempre</button></div>
+            <div class="site-label">PAUSAS TEMPORÁRIAS</div>
+            <ul id="pauseList" class="site-list" aria-label="Pausas temporárias"></ul>
+            <div class="site-label">EXCEÇÕES PERMANENTES</div>
+            <ul id="siteList" class="site-list" aria-label="Sites permitidos"></ul>
+            <p id="siteMessage" class="feedback" role="status" aria-live="polite" hidden></p>
+          </div>
+        </details>
+        <button id="testTracking" type="button" class="quiet-button">Verificar bloqueio <span aria-hidden="true">↗</span></button>
+        <p id="testTrackingMessage" class="feedback" role="status" aria-live="polite" hidden></p>
+        <p class="hint">O teste simulado verifica regras locais, não o monitoramento da empresa. Sites permitidos podem continuar carregando rastreadores por escolha do usuário.</p>
+      </section>
+      <section class="section" aria-labelledby="clean-title">
+        <div class="section-title"><span class="number">04</span><h2 id="clean-title">Limpeza manual</h2></div>
+        <div class="field-row">
+          <label for="range">Período</label>
+          <select id="range" name="range">
+            <option value="15min">Últimos 15 minutos</option>
+            <option value="1h">Última hora</option>
+            <option value="hoje" selected>Hoje, desde 00h</option>
+          </select>
+        </div>
+        <label class="option-row" for="downloads">
+          <span class="option-copy"><strong>Lista de downloads</strong><small>Apaga o registro, sem excluir o arquivo.</small></span>
+          <input id="downloads" name="downloads" type="checkbox">
+        </label>
+        <div class="action-bar"><p>Nunca antes de 00h de hoje.<br>Cookies e contas existentes são preservados.</p><button id="clear" class="primary-button" type="button">Limpar período <span aria-hidden="true">↗</span></button></div>
+        <p id="message" class="feedback" role="status" aria-live="polite" hidden></p>
+        <details class="disclosure">
+          <summary>Informações sobre a limpeza</summary>
+          <div class="disclosure-content"><p>Esta opção remove visitas do histórico local do Chrome dentro do período escolhido. Não remove cookies, senhas, cache ou dados de sites.</p><p>O anti-rastreio reduz solicitações para alguns serviços comerciais de terceiros. Nenhuma das funções oculta atividade dos sistemas da empresa, da rede ou das contas de serviços. A sessão temporária tem isolamento local, não faz logout remoto.</p></div>
+        </details>
+      </section>
+    </main>
+    <footer class="footer"><span>© 2026 STUDIO KEPPI</span><a href="https://github.com/StudioKeppi" target="_blank" rel="noopener noreferrer">GITHUB ↗</a></footer>
+  </div>
+</body>
+</html>

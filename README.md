@@ -1,40 +1,48 @@
-# KEPVEIL
+# KEPVEIL | Studio Keppi
 
-**Your browser. Your choice.**  
-A Chrome extension by **Studio Keppi**.
+**KEPVEIL** is a privacy-focused, local-first Chrome extension developed by **Studio Keppi**.
 
-KEPVEIL is a lightweight, local-first Chrome extension for one-click browsing history control, temporary browsing sessions, and optional commercial tracker blocking.
+Extensão local para Google Chrome (Manifest V3) com **ON/OFF em um clique**, limpeza de histórico **limitada ao dia atual** e anti-rastreio comercial opcional. Interface em português, sem telemetria nem servidores de coleta.
 
-### Features
+**Status:** v6.6.0, approved for the first public GitHub release. O usuário confirmou o funcionamento básico no Chrome, inclusive em sites comuns; a suíte automatizada utiliza APIs simuladas. Repositório e Chrome Web Store possuem processos de publicação independentes.
 
-- One-click **ON/OFF** from the toolbar icon, including distinct icon colors.
-- Local history cleanup restricted to **today**. Older history is preserved by design.
-- No deletion of cookies, passwords, cache, or saved logins in the normal profile.
-- Optional temporary incognito window, without changing existing browser accounts.
-- Optional tracker blocking, with three rule groups, allowlisted sites, and one-hour pauses.
-- Offline HAR comparison utility and a diagnostics page.
-- No collection or transmission of browsing history to Studio Keppi.
+## Features / Recursos
 
-**Important:** KEPVEIL does **not** make users invisible to employers, network operators, administrators, websites or connected accounts. It does not bypass company network controls.
+- Ícone ON (verde discreto) e OFF (cinza-ardósia), com alternância por clique ou `Ctrl+Shift+6`.
+- Remoção de visitas recentes ao histórico durante ON, sem selecionar períodos anteriores a 00h do dia atual.
+- Limpeza manual somente de 15 minutos, 1 hora ou hoje. Opcionalmente remove **registros** de downloads, não os arquivos.
+- Não remove cookies, senhas, favoritos, cache nem contas antigas.
+- Janela anônima temporária opcional, que fecha no OFF; todas as janelas anônimas precisam fechar para encerrar a sessão local.
+- Bloqueio opcional de rastreadores conhecidos: 12 regras básicas, 9 extras e 8 experimentais, por domínio de terceiros. Camadas adicionais ficam desativadas por padrão.
+- Exceções permanentes por site e pausas de uma hora.
+- Comparador HAR **offline** em `tools/comparar_har.html`. Nunca distribua capturas HAR pessoais no repositório.
 
-### Installation
+**Aviso:** esta extensão **não torna o usuário invisível**, não evita monitoramento por empresa, rede, proxy ou contas conectadas e não contorna bloqueios corporativos. O histórico pode continuar em outros serviços e registros externos.
 
-After the first release is published:
+## Instalação local
 
-1. Download the release ZIP and extract it to a permanent folder.
-2. Open `chrome://extensions` and enable **Developer mode**.
-3. Choose **Load unpacked** and select the extracted folder containing `manifest.json`.
-4. Pin KEPVEIL; click the toolbar icon to toggle ON/OFF.
-5. Open **Details → Extension options** for optional features.
+1. Extraia o ZIP da extensão em uma pasta fixa.
+2. No Chrome, entre em `chrome://extensions` e ative **Modo do desenvolvedor**.
+3. Clique em **Carregar sem compactação** e selecione a pasta com `manifest.json`.
+4. Fixe o ícone na barra de ferramentas. Clique uma vez para ON, outra para OFF.
+5. Configurações em **Saiba mais → Opções da extensão**.
 
-### Code and status
+## Verificação
 
-The first public version is **v6.6.0**. The source archive is being imported; publishing is complete only when the source files, automated tests and a GitHub Release are visible here.
+Requer Node.js 22 ou superior para os testes locais:
 
-The core implementation uses Chrome Manifest V3 and the official `chrome.history` and `declarativeNetRequest` APIs.
+```bash
+node --check background.js
+node --check opcoes.js
+node --test tests/background.test.cjs tests/interface.test.cjs
+```
 
-### Privacy and license
+Veja o relatório de publicação em `docs/RELEASE_CHECKLIST.md`.
 
-See [PRIVACY.md](PRIVACY.md). © 2026 Studio Keppi. **All rights reserved**. Publicly viewable source does not imply permission to reuse or redistribute it.
+## Privacidade
 
-**Publisher:** [Studio Keppi](https://github.com/StudioKeppi). Product name availability is not a formal trademark clearance.
+Não há coleta nem envio de histórico. Exceções de sites adicionadas pelo usuário guardam apenas o domínio localmente. Os horários de ON, IDs temporários e pausas são usados localmente para o funcionamento. Leia [a política de privacidade](PRIVACY.md).
+
+## Crédito e licença
+
+**Studio Keppi** · [GitHub institucional](https://github.com/StudioKeppi). © 2026 Studio Keppi. Todos os direitos reservados. O código está disponível para inspeção, mas não é open source até o titular optar por uma licença que permita reutilização (ver `LICENSE`).
