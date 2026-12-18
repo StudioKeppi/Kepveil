@@ -1,4 +1,4 @@
-name: Importar código e publicar KEPVEIL v6.6.0
+name: KEPVEIL | Tests and Release
 
 on:
   push:
@@ -9,90 +9,50 @@ permissions:
   contents: write
 
 jobs:
-  import-and-release:
+  test-and-release:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          persist-credentials: true
 
-      - name: Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Importar pacote revisado (somente no primeiro envio)
+      - name: Validate files and run tests
         run: |
-          if [ ! -f KEPVEIL_GITHUB_UPLOAD_v6.6.0.zip ]; then
-            echo 'Código já importado, seguindo para os testes.'
-            exit 0
-          fi
-          python3 - <<'PY'
-          from zipfile import ZipFile
-          from pathlib import PurePosixPath
-          from pathlib import Path
-          src = Path('KEPVEIL_GITHUB_UPLOAD_v6.6.0.zip')
-          if not src.is_file():
-              raise SystemExit('Arquivo de upload não encontrado.')
-          with ZipFile(src) as z:
-              for entry in z.infolist():
-                  name = entry.filename
-                  parts = PurePosixPath(name).parts
-                  if (not name or name.startswith('/') or '\\' in name or '..' in parts
-                      or '.git' in parts or entry.is_dir() and name.count('/') > 4
-                      or ((entry.external_attr >> 16) & 0o170000) == 0o120000):
-                      raise SystemExit('Caminho não permitido no ZIP: '+ name)
-              z.extractall('.')
-          src.unlink()
-          # A conexão automatizada não possui permissão workflow.
-          # Mantemos somente o workflow de importação já autorizado.
-          Path('.github/workflows/publicar-release.yml').unlink(missing_ok=True)
-          Path('.github/workflows/test.yml').unlink(missing_ok=True)
-          PY
-
-      - name: Verificar manifesto e executar 46 testes
-        run: |
-          node -e "const m=require('./manifest.json');if(m.name!=='KEPVEIL | Studio Keppi'||m.version!=='6.6.0')process.exit(1)"
+          node -e "const m=require('./manifest.json');if(m.manifest_version!==3 || !/^\\d+\\.\\d+\\.\\d+$/.test(m.version))process.exit(1)"
           node --check background.js
           node --check opcoes.js
-          node --test tests/background.test.cjs tests/interface.test.cjs
+          if [ -f i18n.js ]; then node --check i18n.js; fi
+          node --test tests/*.test.cjs
 
-      - name: Empacotar extensão e conferir conteúdo
+      - name: Build unpacked extension ZIP
+        id: build
+        shell: bash
         run: |
-          zip -9 -r KEPVEIL_StudioKeppi_v6.6.0_EXTENSAO.zip \
-            manifest.json background.js opcoes.html opcoes.js opcoes.css \
-            regras-rastreadores.json regras-rastreadores-extra.json \
-            regras-rastreadores-experimentais.json icons/
-          unzip -t KEPVEIL_StudioKeppi_v6.6.0_EXTENSAO.zip
-          sha256sum KEPVEIL_StudioKeppi_v6.6.0_EXTENSAO.zip
+          VERSION="$(node -p "require('./manifest.json').version")"
+          ARCHIVE="KEPVEIL_StudioKeppi_v${VERSION}_EXTENSAO.zip"
+          FILES=(manifest.json background.js opcoes.html opcoes.js opcoes.css regras-rastreadores.json regras-rastreadores-extra.json regras-rastreadores-experimentais.json icons/)
+          if [ -f i18n.js ]; then FILES+=(i18n.js); fi
+          if [ -d _locales ]; then FILES+=(_locales/); fi
+          zip -9 -r "$ARCHIVE" "${FILES[@]}"
+          unzip -t "$ARCHIVE"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "archive=$ARCHIVE" >> "$GITHUB_OUTPUT"
 
-      - name: Registrar código no GitHub
-        run: |
-          rm -f KEPVEIL_StudioKeppi_v6.6.0_EXTENSAO.zip
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m 'release: import KEPVEIL v6.6.0 source and tests'
-            git push origin HEAD:main
-          fi
-
-      - name: Publicar GitHub Release v6.6.0
+      - name: Create versioned GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.build.outputs.version }}
+          ARCHIVE: ${{ steps.build.outputs.archive }}
         run: |
-          zip -9 -r KEPVEIL_StudioKeppi_v6.6.0_EXTENSAO.zip \
-            manifest.json background.js opcoes.html opcoes.js opcoes.css \
-            regras-rastreadores.json regras-rastreadores-extra.json \
-            regras-rastreadores-experimentais.json icons/
-          if gh release view v6.6.0 >/dev/null 2>&1; then
-            echo 'Release já existe.'
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "Release v$VERSION already exists; retaining immutable release assets."
           else
-            gh release create v6.6.0 KEPVEIL_StudioKeppi_v6.6.0_EXTENSAO.zip \
-              --target "$(git rev-parse HEAD)" \
-              --title 'KEPVEIL v6.6.0 | Studio Keppi' \
+            gh release create "v$VERSION" "$ARCHIVE" \
+              --target "$GITHUB_SHA" \
+              --title "KEPVEIL v$VERSION | Studio Keppi" \
               --notes-file docs/RELEASE_NOTES.md
           fi
-          # Keep the public Release description synchronized with the documentation.
-          gh release edit v6.6.0 --title 'KEPVEIL v6.6.0 | Studio Keppi' --notes-file docs/RELEASE_NOTES.md
