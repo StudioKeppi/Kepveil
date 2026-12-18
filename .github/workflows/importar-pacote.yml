@@ -94,3 +94,5 @@ jobs:
               --title 'KEPVEIL v6.6.0 | Studio Keppi' \
               --notes-file docs/RELEASE_NOTES.md
           fi
+          # Keep the public Release description synchronized with the documentation.
+          gh release edit v6.6.0 --title 'KEPVEIL v6.6.0 | Studio Keppi' --notes-file docs/RELEASE_NOTES.md
