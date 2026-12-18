@@ -1,5 +1,5 @@
 /**
- * KEPVEIL | Studio Keppi, versão 6.6.0
+ * KEPVEIL | Studio Keppi, versão 6.7.0
  * Studio Keppi
  *
  * Sem rede, telemetria, deleteAll, exclusão de senhas, fechamento de abas
@@ -54,7 +54,7 @@ async function sinalizar(ativo) {
     chrome.action.setBadgeText({text: ativo ? 'ON' : 'OFF'}),
     chrome.action.setBadgeBackgroundColor({color: ativo ? '#377568' : '#69737D'}),
     chrome.action.setBadgeTextColor({color: '#FFFFFF'}),
-    chrome.action.setTitle({title: `KEPVEIL | ${ativo ? 'ON, limpeza ligada' : 'OFF, navegação normal'} • Studio Keppi`})
+    chrome.action.setTitle({title: chrome.i18n?.getMessage?.(ativo ? 'onTitle' : 'offTitle') || `KEPVEIL | ${ativo ? 'ON, limpeza ligada' : 'OFF, navegação normal'} • Studio Keppi`})
   ]);
 }
 async function apagarVisitas(de, ate = Date.now()) {

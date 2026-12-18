@@ -1,0 +1,20 @@
+{
+  "appName": {
+    "message": "KEPVEIL | Studio Keppi"
+  },
+  "appDescription": {
+    "message": "Chrome 로컬 방문 기록 제어, 임시 세션, 선택형 추적기 차단。Studio Keppi."
+  },
+  "actionTitle": {
+    "message": "KEPVEIL | OFF • Studio Keppi"
+  },
+  "toggleDescription": {
+    "message": "Toggle local history cleanup"
+  },
+  "onTitle": {
+    "message": "KEPVEIL | ON • Studio Keppi"
+  },
+  "offTitle": {
+    "message": "KEPVEIL | OFF • Studio Keppi"
+  }
+}

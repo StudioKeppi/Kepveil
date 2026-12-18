@@ -1,0 +1,20 @@
+{
+  "appName": {
+    "message": "KEPVEIL | Studio Keppi"
+  },
+  "appDescription": {
+    "message": "Chrome 本地历史记录管理、临时会话和可选跟踪器拦截。Studio Keppi。"
+  },
+  "actionTitle": {
+    "message": "KEPVEIL | OFF • Studio Keppi"
+  },
+  "toggleDescription": {
+    "message": "Toggle local history cleanup"
+  },
+  "onTitle": {
+    "message": "KEPVEIL | ON • Studio Keppi"
+  },
+  "offTitle": {
+    "message": "KEPVEIL | OFF • Studio Keppi"
+  }
+}

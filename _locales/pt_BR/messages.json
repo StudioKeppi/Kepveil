@@ -1,0 +1,20 @@
+{
+  "appName": {
+    "message": "KEPVEIL | Studio Keppi"
+  },
+  "appDescription": {
+    "message": "Controle local do histórico do Chrome, sessões temporárias e proteção opcional contra rastreadores. Studio Keppi."
+  },
+  "actionTitle": {
+    "message": "KEPVEIL | OFF • Studio Keppi"
+  },
+  "toggleDescription": {
+    "message": "Ligar ou desligar limpeza do histórico"
+  },
+  "onTitle": {
+    "message": "KEPVEIL | ON • Studio Keppi"
+  },
+  "offTitle": {
+    "message": "KEPVEIL | OFF • Studio Keppi"
+  }
+}

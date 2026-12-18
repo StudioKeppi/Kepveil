@@ -21,9 +21,9 @@ const expectedIconHashes = {
   "icons/on48.png": "eff55ad46ee6f57f21d6821b906e1eafee32be37cd4212318de830bbf4f0a642",
 };
 
-test('assinatura de produto é Studio Keppi e versão é 6.6.0', () => {
-  assert.equal(manifest.version,'6.6.0');
-  assert.match(manifest.description,/Studio Keppi/);
+test('assinatura de produto é Studio Keppi e versão é 6.7.0', () => {
+  assert.equal(manifest.version,'6.7.0');
+  assert.equal(manifest.description,'__MSG_appDescription__'); assert.match(fs.readFileSync(path.join(root,'_locales/en/messages.json'),'utf8'),/Studio Keppi/);
   assert.match(html,/STUDIO.*KEPPI/);
   for (const content of [html,js,manifest.description, manifest.action.default_title]) {
     assert.doesNotMatch(content,/@endelkeppi/i);

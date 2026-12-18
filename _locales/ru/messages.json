@@ -1,0 +1,20 @@
+{
+  "appName": {
+    "message": "KEPVEIL | Studio Keppi"
+  },
+  "appDescription": {
+    "message": "Локальное управление историей Chrome, временные сессии и дополнительная блокировка трекеров. Studio Keppi."
+  },
+  "actionTitle": {
+    "message": "KEPVEIL | OFF • Studio Keppi"
+  },
+  "toggleDescription": {
+    "message": "Toggle local history cleanup"
+  },
+  "onTitle": {
+    "message": "KEPVEIL | ON • Studio Keppi"
+  },
+  "offTitle": {
+    "message": "KEPVEIL | OFF • Studio Keppi"
+  }
+}

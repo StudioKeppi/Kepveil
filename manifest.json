@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "KEPVEIL | Studio Keppi",
+  "name": "__MSG_appName__",
   "short_name": "KEPVEIL",
-  "version": "6.6.0",
-  "description": "Limpeza local do histórico e antirrastreio opcional, com exceções temporárias por site e sessões preservadas. Studio Keppi.",
+  "version": "6.7.0",
+  "description": "__MSG_appDescription__",
   "minimum_chrome_version": "120",
   "permissions": [
     "history",
@@ -17,7 +17,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "KEPVEIL | OFF • Clique para ligar • Studio Keppi",
+    "default_title": "__MSG_actionTitle__",
     "default_icon": {
       "16": "icons/off16.png",
       "32": "icons/off32.png",
@@ -40,7 +40,7 @@
       "suggested_key": {
         "default": "Ctrl+Shift+6"
       },
-      "description": "Ligar ou desligar a limpeza automática do histórico"
+      "description": "__MSG_toggleDescription__"
     }
   },
   "incognito": "spanning",
@@ -62,5 +62,6 @@
         "path": "regras-rastreadores-experimentais.json"
       }
     ]
-  }
+  },
+  "default_locale": "en"
 }

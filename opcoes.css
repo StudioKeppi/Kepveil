@@ -109,3 +109,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .site-actions .site-button {font-size:10px;padding:8px 12px}
 .site-label {font-size:9px;font-weight:750;letter-spacing:.11em;color:var(--muted);margin-top:20px}
 .site-list li span {overflow-wrap:anywhere;min-width:0}
+
+/* Internationalized controls. Editorial UI, no extra cards. */
+.lang-ui{display:flex;align-items:center;gap:14px;justify-content:flex-end;min-width:0}
+.lang-field{display:inline-flex;gap:4px;align-items:center}
+.lang-globe{font-size:13px}
+.lang-field select{min-width:0;max-width:150px;padding:7px 10px;border-color:var(--line);background:var(--paper);font-size:11px}
+@media(max-width:520px){.lang-ui .edition{display:none}.lang-field select{max-width:150px}}

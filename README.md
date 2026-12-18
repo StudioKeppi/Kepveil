@@ -54,6 +54,20 @@ On the Release page, scroll to **Assets** and download **`KEPVEIL_StudioKeppi_v6
 
 [Detailed guide in Portuguese](./docs/GUIA_PT_BR.md) · [All releases](https://github.com/StudioKeppi/Kepveil/releases)
 
+## Available languages / Idiomas
+
+KEPVEIL v6.7.0 offers a **language selector in Extension options**. It initially follows Chrome's language; choose a different one and the preference is stored locally.
+
+| Language | Code | Language | Code |
+|---|---|---|---|
+| Português (Brasil) | `pt-BR` | English | `en` |
+| Español | `es` | Français | `fr` |
+| Deutsch | `de` | Italiano | `it` |
+| Русский | `ru` | 简体中文 | `zh-CN` |
+| 日本語 | `ja` | 한국어 | `ko` |
+
+The main settings controls are translated. Some advanced explanations and Chrome error details may remain in Portuguese in this first multilingual release. Core privacy and cleanup behavior has not changed.
+
 ## Features
 
 | Feature | What it does |
@@ -110,7 +124,7 @@ Download the newer official ZIP, extract it, and update the unpacked extension i
 
 ## Test and development
 
-**Public version:** v6.6.0 · **Chrome Manifest V3** · **Interface:** Portuguese (Brazil).
+**Public version:** v6.7.0 · **Chrome Manifest V3** · **Interface:** Portuguese (Brazil).
 
 The GitHub Actions test suite includes **46 automated checks** using mocked browser APIs. Selected browsing behavior was also tested manually. These tests are not a guarantee of anonymity or universal website compatibility.
 
