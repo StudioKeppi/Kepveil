@@ -157,3 +157,13 @@ The distribution ZIP is available as a GitHub [Release asset](https://github.com
 **Discoverability:** Chrome extension · privacy extension · browsing history cleaner · browser privacy · tracker blocker · anti-tracking · temporary browsing · Manifest V3 · HAR analyzer · local-first.
 
 © 2026 Studio Keppi. **All rights reserved.** [License](./LICENSE).
+
+---
+
+<!-- StudioKeppi shared signature -->
+<p align="center">
+  <a href="https://github.com/StudioKeppi"><img src="https://avatars.githubusercontent.com/u/368084327?v=4" alt="StudioKeppi avatar" width="64" height="64"></a><br>
+  <strong><a href="https://github.com/StudioKeppi">StudioKeppi</a></strong><br>
+  <sub>ARCHITECTURE · DESIGN · TECHNOLOGY</sub>
+</p>
+<!-- /StudioKeppi shared signature -->
