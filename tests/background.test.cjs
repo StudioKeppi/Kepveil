@@ -120,7 +120,8 @@ test('manifesto MV3 tem um clique direto, sem popup, sem popup nem permissões d
   assert.equal(manifest.action.default_popup, undefined);
   assert.deepEqual(manifest.permissions.sort(), ['alarms','browsingData','declarativeNetRequest','history','storage','windows'].sort());
   assert.equal(manifest.host_permissions, undefined);
-  assert.match(manifest.description, /Studio Keppi/);
+  assert.equal(manifest.description, '__MSG_appDescription__');
+  assert.match(require('node:fs').readFileSync(require('node:path').join(__dirname, '../_locales/en/messages.json'),'utf8'), /Studio Keppi/);
 });
 
 test('click liga e desliga; modo OFF deixa de limpar eventos novos', async () => {
