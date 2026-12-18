@@ -1,32 +1,43 @@
-# KEPVEIL v6.6.0 | Studio Keppi
+# KEPVEIL v6.6.0 | First public release
 
-Primeiro lançamento público da extensão para Chrome (Manifest V3).
+**Your browser. Your choice.** A local-first Chrome extension developed by **Studio Keppi**.
 
-## Principais recursos
+![KEPVEIL Studio Keppi banner](https://raw.githubusercontent.com/StudioKeppi/Kepveil/main/docs/banner-kepveil.svg)
 
-- Liga/desliga por um clique no ícone, com indicação visual verde/cinza.
-- Limpeza do histórico de visitas somente do dia atual, respeitando meia-noite local.
-- Antirrastreio opcional com 12 regras essenciais, 9 ampliadas e 8 experimentais.
-- Exceções permanentes para sites e pausas temporárias de 1 hora.
-- Sessão temporária anônima opcional e separada do perfil normal.
-- Opção de limpeza manual do histórico por intervalo e registros de download do período.
-- Menu editorial minimalista, idioma português e diagnóstico de bloqueio local.
+## Download and installation
 
-## Privacidade e limites
+**Download the attached asset:** **`KEPVEIL_StudioKeppi_v6.6.0_EXTENSAO.zip`** under **Assets** below. Do **not** download the automatic "Source code" archive to install the extension.
 
-- Sem envio de dados a servidores. Não apaga cookies, senhas ou logins do perfil normal.
-- Não oferece anonimato perante redes corporativas, provedores, sites ou programas de monitoramento.
-- A proteção extra e experimental são opcionais; sites podem apresentar incompatibilidades.
+![Visual installation guide](https://raw.githubusercontent.com/StudioKeppi/Kepveil/main/docs/install-steps.svg)
 
-## Testes
+1. Download the **EXTENSAO.zip** attachment.
+2. Extract the ZIP into a permanent folder.
+3. Open `chrome://extensions` in Google Chrome.
+4. Enable **Developer mode** in the upper-right corner.
+5. Click **Load unpacked** and select the folder containing `manifest.json`.
+6. Pin KEPVEIL using Chrome's Extensions menu.
+7. Click the toolbar icon for **ON** or **OFF**. The icon changes color.
 
-46 testes automatizados locais aprovados; o usuário relatou funcionamento adequado em sites e teste de bloqueio com relatórios HAR. Os testes de rede não comprovam eficácia universal nem substituem revisão da Chrome Web Store.
+[Full English guide](https://github.com/StudioKeppi/Kepveil#download-and-installation) · [Guia em português](https://github.com/StudioKeppi/Kepveil/blob/main/docs/GUIA_PT_BR.md)
 
-## Instalação
+## Highlights
 
-1. Baixe o ZIP anexo ao Release (e não o ZIP do código-fonte).
-2. Extraia em uma pasta fixa.
-3. Abra `chrome://extensions`, ative **Modo do desenvolvedor** e use **Carregar sem compactação**.
-4. Selecione a pasta extraída que contém `manifest.json` e fixe o ícone.
+- **One-click ON/OFF** with clear toolbar colors.
+- **Today-only** local browsing history cleanup.
+- **Optional tracker blocking:** 12 basic, 9 additional, and 8 experimental third-party rules.
+- **Website exceptions** and one-hour filtering pauses.
+- **Optional separate temporary incognito window.**
+- **Offline HAR comparison** tool.
+- **No automatic deletion of normal-profile cookies or saved logins.**
 
-Código e aviso legal: consulte `README.md`, `PRIVACY.md` e `LICENSE`.
+## Privacy and compatibility
+
+KEPVEIL operates locally without sending browsing history to Studio Keppi. It does **not** guarantee anonymity or hide browsing from employers, network administrators, Internet providers, websites, or account logs. Experimental blocker layers may cause compatibility issues and remain optional.
+
+## Verification
+
+46 automated checks using mocked Chrome APIs passed. Selected browser and tracker-blocking behavior was verified manually, but cannot guarantee compatibility with every website.
+
+**Publisher:** [Studio Keppi](https://github.com/StudioKeppi) · [Privacy policy](https://github.com/StudioKeppi/Kepveil/blob/main/PRIVACY.md) · [License](https://github.com/StudioKeppi/Kepveil/blob/main/LICENSE)
+
+© 2026 Studio Keppi. All rights reserved.

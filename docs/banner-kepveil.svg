@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 520" width="1440" height="520" role="img" aria-labelledby="title desc">
+<title id="title">KEPVEIL by Studio Keppi</title>
+<desc id="desc">Dark slate editorial banner with KEPVEIL identity, browser privacy controls and Studio Keppi branding</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17232B"/><stop offset="1" stop-color="#25343D"/></linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#293C44"/><stop offset="1" stop-color="#1B2A32"/></linearGradient>
+</defs>
+<rect width="1440" height="520" rx="18" fill="url(#bg)"/>
+<path d="M0 457H1440M955 0V520" stroke="#647881" stroke-opacity=".15"/>
+<path d="M-20 120L740 120M-20 130L680 130" stroke="#526C70" stroke-opacity=".12"/>
+<text x="96" y="90" fill="#A8BABD" font-family="Arial, Helvetica, sans-serif" font-size="19" letter-spacing="3.5" font-weight="700">STUDIO KEPPI  /  DIGITAL TOOLS</text>
+<rect x="96" y="128" width="70" height="5" rx="2.5" fill="#6EA891"/>
+<text x="91" y="244" fill="#F4F6F4" font-family="Arial, Helvetica, sans-serif" font-size="102" font-weight="700" letter-spacing="-3">KEPVEIL</text>
+<text x="96" y="298" fill="#C0CCCA" font-family="Arial, Helvetica, sans-serif" font-size="29">Your browser. Your choice.</text>
+<text x="96" y="367" fill="#90A8A9" font-family="Arial, Helvetica, sans-serif" font-size="19">Local history control  /  Temporary sessions  /  Tracker blocking</text>
+<text x="96" y="477" fill="#91A4A6" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="1.7">CHROME EXTENSION  ·  MANIFEST V3</text>
+<g transform="translate(1005 98)">
+ <rect x="0" y="0" width="340" height="320" rx="22" fill="url(#panel)" stroke="#576B72" stroke-opacity=".55"/>
+ <rect x="23" y="22" width="294" height="38" rx="10" fill="#16252D"/>
+ <circle cx="47" cy="41" r="6" fill="#75888A"/><circle cx="68" cy="41" r="6" fill="#75888A"/><circle cx="89" cy="41" r="6" fill="#75888A"/>
+ <rect x="111" y="33" width="185" height="16" rx="8" fill="#2D4047"/>
+ <text x="28" y="108" fill="#C1CFCD" font-family="Arial, Helvetica, sans-serif" font-size="17" letter-spacing="1.5">BROWSER CONTROL</text>
+ <rect x="28" y="132" width="284" height="87" rx="13" fill="#20343A"/>
+ <circle cx="84" cy="175" r="29" fill="#367568" stroke="#83B29E" stroke-width="2"/>
+ <path d="M83 157V176M95 162A20 20 0 1 1 71 162" stroke="#EBF5F0" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+ <text x="139" y="171" fill="#F4F6F4" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">ON</text>
+ <text x="139" y="197" fill="#AFC1BC" font-family="Arial, Helvetica, sans-serif" font-size="15">Local privacy enabled</text>
+ <rect x="28" y="242" width="284" height="46" rx="11" fill="#172830" stroke="#536972" stroke-opacity=".55"/>
+ <circle cx="51" cy="265" r="7" fill="#6EA891"/>
+ <text x="72" y="271" fill="#C6D4D0" font-family="Arial, Helvetica, sans-serif" font-size="16">Privacy stays in your control</text>
+</g>
+</svg>
